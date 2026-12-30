@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sage &amp; Spoon Cafe — Fresh Bowls, Sourdough &amp; Coffee</title>
+  <meta name="description" content="A relaxed neighbourhood cafe in sage green and cream. Browse fresh small-batch bowls, sourdough toast, coffee and sweets, build your order, and check out for dine-in or takeaway.">
+  <meta name="theme-color" content="#567357">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sage &amp; Spoon Cafe — Fresh Bowls, Sourdough &amp; Coffee">
+  <meta property="og:description" content="Made fresh every day in small batches. Open daily, 8 am to 10 pm.">
+  <meta property="og:image" content="assets/images/hero-bowl.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sage &amp; Spoon Cafe — Fresh Bowls, Sourdough &amp; Coffee">
+  <meta name="twitter:description" content="Made fresh every day in small batches. Open daily, 8 am to 10 pm.">
+  <meta name="twitter:image" content="assets/images/hero-bowl.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to menu</a>
+
+  <!-- Two-Row Sage Green Header (matches mockup) -->
+  <header class="site-header" id="site-header">
+    <div class="header-shell container">
+      <div class="header-top">
+        <a href="#home" class="header-back" aria-label="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="11 6 5 12 11 18"></polyline>
+          </svg>
+        </a>
+
+        <a href="#home" class="header-brand" id="header-brand-name">Sage &amp; Spoon</a>
+
+        <div class="header-auth">
+          <button type="button" class="nav-account-btn" id="nav-account-btn" aria-label="Login to your account">
+            <span id="nav-account-label">Login</span>
+          </button>
+          <button type="button" class="nav-logout-btn" id="nav-logout-btn" hidden>Logout</button>
+        </div>
+      </div>
+
+      <nav class="header-subnav" aria-label="Primary navigation">
+        <button type="button" class="nav-lines-btn" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="two-lines" aria-hidden="true"></span>
+        </button>
+
+        <div class="subnav-links">
+          <a href="#home">Home</a>
+          <i class="subnav-dot" aria-hidden="true"></i>
+          <a href="#menu">Menu</a>
+          <i class="subnav-dot" aria-hidden="true"></i>
+          <a href="#about">About</a>
+          <i class="subnav-dot" aria-hidden="true"></i>
+          <a href="#visit">Visit</a>
+        </div>
+
+        <button type="button" class="header-cart-btn" id="bag-open-btn" aria-label="View Cart" aria-expanded="false" aria-controls="order-sheet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8Z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="bag-count" id="header-bag-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobile-nav-backdrop" hidden></div>
+  <aside class="mobile-nav" id="mobile-nav" aria-label="Navigation menu" aria-hidden="true">
+    <div class="mobile-nav-head">
+      <span class="mobile-brand" id="mobile-brand-name">Sage &amp; Spoon</span>
+      <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Sections">
+      <a href="#home" data-close-nav>Home <span aria-hidden="true">&rarr;</span></a>
+      <a href="#menu" data-close-nav>Specials &amp; Menu <span aria-hidden="true">&rarr;</span></a>
+      <a href="#menu" data-filter-jump="bowls" data-close-nav>Bowls &amp; Toast <span aria-hidden="true">&rarr;</span></a>
+      <a href="#menu" data-filter-jump="coffee" data-close-nav>Coffee <span aria-hidden="true">&rarr;</span></a>
+      <a href="#menu" data-filter-jump="sweet" data-close-nav>Sweet <span aria-hidden="true">&rarr;</span></a>
+      <a href="#about" data-close-nav>About Us <span aria-hidden="true">&rarr;</span></a>
+      <a href="#visit" data-close-nav>Visit Us <span aria-hidden="true">&rarr;</span></a>
+    </nav>
+    <div class="mobile-nav-account">
+      <button type="button" class="btn btn-outline btn-full" id="mobile-account-btn">Login</button>
+      <button type="button" class="btn-text-muted" id="mobile-logout-btn" hidden>Logout</button>
+    </div>
+    <div class="mobile-nav-foot">
+      <p class="eyebrow">Open Daily</p>
+      <p>8:00 am – 10:00 pm</p>
+      <p class="muted selectable">14 Botanical Lane, Indiranagar<br>Bengaluru 560038</p>
+    </div>
+  </aside>
+
+  <main id="home">
+    <!-- Full-Bleed Overhead Bowl Hero (matches mockup) -->
+    <section class="hero" aria-label="Featured bowl">
+      <div class="hero-stage">
+        <img src="assets/images/hero-bowl.jpg" alt="Fresh green garden bowl with avocado, edamame, cucumber ribbons, lemon wedge and roasted zucchini on warm cream linen" class="hero-img" width="864" height="1152" fetchpriority="high" decoding="async">
+      </div>
+    </section>
+
+    <!-- Overlapping Rounded Sage Info Card + Curved Cream "Specials" Tab Notch -->
+    <div class="hero-info-wrap container">
+      <div class="hero-info-card">
+        <div class="hero-info-cols">
+          <div class="hero-info-col">
+            <strong class="info-lead">Made fresh every day in small batches</strong>
+            <span class="info-sub">Seasonal greens, artisan sourdough &amp; slow coffee.</span>
+          </div>
+          <div class="hero-info-col">
+            <strong class="info-lead">Open daily, 8 am to 10 pm</strong>
+            <span class="info-sub">Dine-in table ordering or fast counter takeaway.</span>
+          </div>
+        </div>
+
+        <div class="hero-info-bottom">
+          <div class="specials-notch">
+            <h2 class="specials-heading">Specials</h2>
+          </div>
+          <div class="hero-info-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span>Ready in ~15 mins</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Collection Section (flows seamlessly from the cream Specials notch) -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <!-- API Fallback / Retry Notice -->
+        <div class="menu-notice" id="menu-notice" role="status" aria-live="polite" hidden>
+          <span id="menu-notice-text"></span>
+          <button type="button" class="btn-notice-retry" id="menu-retry-btn" hidden>Retry</button>
+        </div>
+
+        <!-- Collection Toolbar -->
+        <div class="menu-toolbar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Menu categories">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">
+              All <span class="tab-count" id="count-all">8</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="bowls">
+              Bowls &amp; Toast <span class="tab-count" id="count-bowls">4</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="coffee">
+              Coffee <span class="tab-count" id="count-coffee">2</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="sweet">
+              Sweet <span class="tab-count" id="count-sweet">2</span>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="search-field" for="menu-search">
+              <span class="sr-only">Search menu</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <input type="search" id="menu-search" placeholder="Search menu..." autocomplete="off">
+            </label>
+
+            <label class="sort-wrap" for="menu-sort">
+              <span class="sr-only">Sort menu</span>
+              <select id="menu-sort" aria-label="Sort menu items">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Menu Grid (2-col mobile, 4-col desktop, rounded cream cards with circular dish photos) -->
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+        <div class="empty-search" id="empty-search" hidden>
+          <p class="empty-title">No dishes match your search.</p>
+          <p class="muted">Try clearing your search or switching back to all items.</p>
+          <button type="button" class="btn btn-outline" id="reset-filters-btn">Show all items</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="about-media">
+            <img src="assets/images/cafe-interior.jpg" alt="Sunlit Sage &amp; Spoon Cafe interior with muted sage limewash walls, pale oak tables, linen curtains and potted olive tree" width="864" height="1152" loading="lazy" decoding="async">
+          </div>
+          <div class="about-copy">
+            <p class="eyebrow">About Us</p>
+            <h2 class="section-title">A calm corner for <em>unhurried</em> mornings.</h2>
+            <p class="about-lead">
+              A relaxed neighbourhood cafe for breakfast, lunch and everything in between. Come for the coffee and stay for the conversation.
+            </p>
+            <p class="about-body">
+              Every bowl is dressed to order with seasonal greens and house dressings, our sourdough is toasted golden, and our coffee is pulled from small-batch roasts from morning light through late evening.
+            </p>
+            <dl class="about-stats">
+              <div>
+                <dt>08</dt>
+                <dd>Daily specials</dd>
+              </div>
+              <div>
+                <dt>100%</dt>
+                <dd>Vegetarian</dd>
+              </div>
+              <div>
+                <dt>14 hrs</dt>
+                <dd>Open daily</dd>
+              </div>
+            </dl>
+            <div class="about-actions">
+              <a href="#visit" class="btn btn-primary">Plan Your Visit</a>
+              <a href="#menu" class="btn btn-outline">Browse Menu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Us Section -->
+    <section class="visit-section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-info reveal">
+          <p class="eyebrow">Visit Us</p>
+          <h2 class="section-title">Come by for a <em>table.</em></h2>
+          <p class="visit-lead">
+            For dine-in, scan the QR code on your table using your phone camera — or choose takeaway straight from your cart.
+          </p>
+
+          <div class="status-pill" id="open-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="open-status-text">Open daily · 8:00 am – 10:00 pm</span>
+          </div>
+
+          <dl class="visit-details">
+            <div>
+              <dt>Address</dt>
+              <dd class="selectable">14 Botanical Lane, Indiranagar<br>Bengaluru 560038</dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>Monday – Sunday<br>8:00 am to 10:00 pm</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a class="selectable" href="tel:+918041237890">+91 80 4123 7890</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a class="selectable" href="mailto:hello@sageandspoon.cafe">hello@sageandspoon.cafe</a></dd>
+            </div>
+          </dl>
+
+          <div class="visit-actions">
+            <button type="button" class="btn btn-primary" id="visit-open-bag">View Cart</button>
+            <button type="button" class="btn btn-outline" id="copy-address-btn">Copy Address</button>
+          </div>
+        </div>
+
+        <div class="map-card reveal" aria-label="Neighborhood location map">
+          <svg class="map-svg" viewBox="0 0 600 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated map showing Sage &amp; Spoon Cafe on Botanical Lane">
+            <rect width="600" height="480" fill="#EAE2D2"/>
+            <rect x="34" y="40" width="160" height="118" rx="18" fill="#CFDAC6"/>
+            <rect x="396" y="284" width="168" height="156" rx="22" fill="#CFDAC6"/>
+            <circle cx="88" cy="94" r="22" fill="#B9C8AE"/>
+            <circle cx="132" cy="110" r="14" fill="#B9C8AE"/>
+            <circle cx="458" cy="358" r="28" fill="#B9C8AE"/>
+            <rect x="228" y="34" width="128" height="80" rx="10" fill="#F8F1E5"/>
+            <rect x="390" y="34" width="174" height="110" rx="10" fill="#F8F1E5"/>
+            <rect x="34" y="200" width="142" height="110" rx="10" fill="#F8F1E5"/>
+            <rect x="218" y="176" width="144" height="112" rx="10" fill="#F8F1E5"/>
+            <rect x="396" y="170" width="168" height="84" rx="10" fill="#F8F1E5"/>
+            <rect x="34" y="348" width="164" height="98" rx="10" fill="#F8F1E5"/>
+            <rect x="232" y="328" width="132" height="118" rx="10" fill="#F8F1E5"/>
+            <path d="M0 150H600" stroke="#FBF6EC" stroke-width="22"/>
+            <path d="M200 0V480" stroke="#FBF6EC" stroke-width="20"/>
+            <path d="M376 0V480" stroke="#FBF6EC" stroke-width="14"/>
+            <path d="M0 318H600" stroke="#FBF6EC" stroke-width="14"/>
+            <text x="44" y="154" fill="#5A6C58" font-family="DM Sans, sans-serif" font-size="11" letter-spacing="1.4" font-weight="700">BOTANICAL LANE</text>
+            <text x="415" y="154" fill="#5A6C58" font-family="DM Sans, sans-serif" font-size="11" letter-spacing="1.4" font-weight="700">12TH MAIN RD</text>
+            <text x="64" y="138" fill="#4A6248" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="1.2" font-weight="700">COLONY PARK</text>
+            <circle cx="290" cy="150" r="34" fill="#4E6B4F" fill-opacity="0.14"/>
+            <circle cx="290" cy="150" r="20" fill="#4E6B4F" fill-opacity="0.25"/>
+            <circle cx="290" cy="150" r="10" fill="#4E6B4F" stroke="#FBF6EC" stroke-width="3.5"/>
+          </svg>
+          <div class="map-floating-card">
+            <div>
+              <span class="eyebrow">You'll find us here</span>
+              <strong>Sage &amp; Spoon Cafe</strong>
+              <p class="selectable">14 Botanical Lane, near Colony Park</p>
+            </div>
+            <span class="map-badge">Dine-In &amp; Takeaway</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter-section" id="offer" aria-label="Newsletter signup">
+      <div class="container newsletter-inner reveal">
+        <p class="eyebrow">Stay in the loop</p>
+        <h2 class="newsletter-title">Seasonal bowls &amp; <em>weekend bakes.</em></h2>
+        <p class="newsletter-desc">An occasional note from our kitchen — fresh harvests, new roasts, and quiet mornings.</p>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="your@email.com" autocomplete="email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sage Green Footer (matches mockup header/banner) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-wordmark" id="footer-brand-name">Sage &amp; Spoon</span>
+        <p class="footer-tagline">
+          Made fresh every day in small batches. A relaxed neighbourhood cafe for breakfast, lunch and everything in between.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#menu" data-filter-jump="all">All Specials</a></li>
+          <li><a href="#menu" data-filter-jump="bowls">Bowls &amp; Toast</a></li>
+          <li><a href="#menu" data-filter-jump="coffee">Coffee</a></li>
+          <li><a href="#menu" data-filter-jump="sweet">Sweet</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Cafe</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+          <li><button type="button" class="footer-link-btn" id="footer-open-bag">View Cart</button></li>
+          <li><span>Open daily, 8 am – 10 pm</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li class="selectable">14 Botanical Lane, Indiranagar</li>
+          <li class="selectable">Bengaluru 560038</li>
+          <li><a class="selectable" href="tel:+918041237890">+91 80 4123 7890</a></li>
+          <li><a class="selectable" href="mailto:hello@sageandspoon.cafe">hello@sageandspoon.cafe</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p id="footer-copyright">© 2026 Sage &amp; Spoon Cafe. All rights reserved.</p>
+      <div class="payment-pills" aria-label="Accepted payment methods">
+        <span>Online Pay</span>
+        <span>UPI</span>
+        <span>Counter Pay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Compact Cart Bar (mobile & tablet when cart has items) -->
+  <button type="button" class="floating-bag-bar" id="floating-bag-bar" hidden aria-label="View Cart">
+    <span class="floating-bag-left">
+      <span class="floating-bag-badge" id="floating-bag-count">0</span>
+      <span id="floating-bag-text">View Cart</span>
+    </span>
+    <span class="floating-bag-total" id="floating-bag-total">₹0</span>
+  </button>
+
+  <!-- Unified Ordering & Account Modal Sheet (Depth 1) -->
+  <div class="modal-backdrop" id="sheet-backdrop" hidden></div>
+  <div class="modal order-sheet" id="order-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-head">
+      <div class="sheet-head-text">
+        <span class="eyebrow" id="sheet-eyebrow">Order</span>
+        <h2 id="sheet-title">Your Order</h2>
+      </div>
+      <button type="button" class="icon-btn" id="sheet-close-btn" aria-label="Close panel">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+
+  <!-- Product Quick View Modal (Depth 1) -->
+  <div class="modal-backdrop" id="qv-backdrop" hidden></div>
+  <div class="modal quickview-modal" id="qv-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <button type="button" class="icon-btn modal-close" id="qv-close-btn" aria-label="Close product details">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+    <div class="qv-grid" id="qv-content"></div>
+  </div>
+
+  <!-- Sample Phone Payment Sheet (Depth 2, opened from Receipt) -->
+  <div class="modal-backdrop payment-backdrop" id="pay-backdrop" hidden></div>
+  <div class="modal pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-title" hidden>
+    <div class="pay-head">
+      <div class="pay-head-main">
+        <div class="pay-brand-row">
+          <h2 id="pay-title">Sage &amp; Spoon Pay</h2>
+          <span class="sample-pill">Sample</span>
+        </div>
+        <p class="pay-order-meta selectable" id="pay-order-meta"></p>
+      </div>
+      <div class="pay-amount-wrap">
+        <strong class="pay-amount" id="pay-amount">₹0</strong>
+        <button type="button" class="icon-btn pay-close-btn" id="pay-close-btn" aria-label="Close payment sheet">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <form class="pay-body" id="pay-form">
+      <p class="pay-section-label">Choose payment method</p>
+      <div class="pay-methods" role="radiogroup" aria-label="Payment options">
+        <label class="pay-method-card">
+          <input type="radio" name="payMethod" value="PhonePe / UPI" checked>
+          <span class="pay-method-info">
+            <strong>PhonePe / UPI</strong>
+            <small>Instant UPI app confirmation</small>
+          </span>
+        </label>
+        <label class="pay-method-card">
+          <input type="radio" name="payMethod" value="Google Pay">
+          <span class="pay-method-info">
+            <strong>Google Pay</strong>
+            <small>Pay using Google Pay UPI</small>
+          </span>
+        </label>
+        <label class="pay-method-card">
+          <input type="radio" name="payMethod" value="Paytm UPI">
+          <span class="pay-method-info">
+            <strong>Paytm UPI</strong>
+            <small>Fast Paytm UPI transfer</small>
+          </span>
+        </label>
+        <label class="pay-method-card">
+          <input type="radio" name="payMethod" value="Card / Wallet">
+          <span class="pay-method-info">
+            <strong>Card / Wallet</strong>
+            <small>Debit, credit, or digital wallet</small>
+          </span>
+        </label>
+      </div>
+      <div class="pay-actions">
+        <button type="submit" class="btn btn-primary btn-full" id="pay-submit-btn">Pay ₹0</button>
+        <button type="button" class="btn btn-outline btn-full" id="pay-cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

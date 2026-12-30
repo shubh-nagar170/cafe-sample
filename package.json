@@ -1,0 +1,15 @@
+{
+  "name": "sage-and-spoon-ordering",
+  "version": "1.0.0",
+  "description": "Production-ready static QR-table ordering storefront for Sage & Spoon Cafe.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-config.mjs",
+    "test": "node --test tests/app.test.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
